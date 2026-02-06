@@ -1,0 +1,230 @@
+{
+    "listings": [
+        {
+            "id": "M001",
+            "title": "Scientific Calculator Casio fx-991EX",
+            "price": 800,
+            "originalPrice": 1200,
+            "currency": "INR",
+            "sellerId": "U001",
+            "sellerName": "Shaurya Kapoor",
+            "category": "Electronics",
+            "condition": "Like New",
+            "description": "Used for 1 semester only. Original box available.",
+            "images": [
+                "/images/calc.jpg"
+            ],
+            "postedAt": "2024-03-01T10:00:00Z",
+            "status": "Available",
+            "aiRecommendedPrice": 850,
+            "demandScore": 8.5
+        },
+        {
+            "id": "M002",
+            "title": "Hero Sprint Cycle (Black)",
+            "price": 4500,
+            "originalPrice": 8000,
+            "currency": "INR",
+            "sellerId": "U003",
+            "sellerName": "Rohan Das",
+            "category": "Cycles",
+            "condition": "Good",
+            "description": "Serviced recently. New brakes.",
+            "images": [
+                "/images/cycle.jpg"
+            ],
+            "postedAt": "2024-02-28T15:30:00Z",
+            "status": "Available",
+            "aiRecommendedPrice": 4200,
+            "demandScore": 9.0
+        },
+        {
+            "id": "M003",
+            "title": "Concept of Physics - HC Verma (Vol 1 & 2)",
+            "price": 500,
+            "originalPrice": 900,
+            "currency": "INR",
+            "sellerId": "U004",
+            "sellerName": "Sneha Iyer",
+            "category": "Textbooks",
+            "condition": "Fair",
+            "description": "Some highlighted pages. Good for JEE/Gate prep.",
+            "images": [
+                "/images/hcv.jpg"
+            ],
+            "postedAt": "2024-03-02T09:00:00Z",
+            "status": "Sold",
+            "aiRecommendedPrice": 450,
+            "demandScore": 7.2
+        },
+        {
+            "id": "M004",
+            "title": "Mattress (Single Bed)",
+            "price": 1000,
+            "originalPrice": 2500,
+            "currency": "INR",
+            "sellerId": "U011",
+            "sellerName": "Rajesh Kumar",
+            "category": "Furniture",
+            "condition": "Used",
+            "description": "Passing out sale. Comfortable foam mattress.",
+            "images": [
+                "/images/mattress.jpg"
+            ],
+            "postedAt": "2024-03-05T18:00:00Z",
+            "status": "Available",
+            "aiRecommendedPrice": 900,
+            "demandScore": 6.5
+        },
+        {
+            "id": "M005",
+            "title": "Study Table Lamp",
+            "price": 300,
+            "originalPrice": 800,
+            "currency": "INR",
+            "sellerId": "U006",
+            "sellerName": "Ananya Gupta",
+            "category": "Furniture",
+            "condition": "Like New",
+            "description": "Battery operated LED lamp.",
+            "images": [
+                "/images/lamp.jpg"
+            ],
+            "postedAt": "2024-03-04T12:00:00Z",
+            "status": "Available",
+            "aiRecommendedPrice": 350,
+            "demandScore": 5.0
+        },
+        {
+            "id": "M006",
+            "title": "Table Fan - High Speed",
+            "price": 600,
+            "originalPrice": 1200,
+            "currency": "INR",
+            "sellerId": "U005",
+            "sellerName": "Vikram Singh",
+            "category": "Electronics",
+            "condition": "Good",
+            "description": "Very useful for summers in hostel.",
+            "images": [
+                "/images/fan.jpg"
+            ],
+            "postedAt": "2024-03-03T14:00:00Z",
+            "status": "Available",
+            "aiRecommendedPrice": 600,
+            "demandScore": 8.0
+        },
+        {
+            "id": "M007",
+            "title": "Electric Kettle",
+            "price": 500,
+            "originalPrice": 1000,
+            "currency": "INR",
+            "sellerId": "U002",
+            "sellerName": "Aditi Verma",
+            "category": "Hostel Essentials",
+            "condition": "Good",
+            "description": "Boils water within 2 mins. Auto cut-off.",
+            "images": [
+                "/images/kettle.jpg"
+            ],
+            "postedAt": "2024-03-01T16:00:00Z",
+            "status": "Available",
+            "aiRecommendedPrice": 550,
+            "demandScore": 9.5
+        },
+        {
+            "id": "M008",
+            "title": "Guitar (Yamaha F310)",
+            "price": 6000,
+            "originalPrice": 9000,
+            "currency": "INR",
+            "sellerId": "U001",
+            "sellerName": "Shaurya Kapoor",
+            "category": "Hobbies",
+            "condition": "Mint",
+            "description": "With bag and extra strings.",
+            "images": [
+                "/images/guitar.jpg"
+            ],
+            "postedAt": "2024-02-25T10:00:00Z",
+            "status": "Available",
+            "aiRecommendedPrice": 6200,
+            "demandScore": 7.0
+        }
+    ],
+    "lostFound": [
+        {
+            "id": "L001",
+            "type": "Lost",
+            "item": "Wallet (Black Leather)",
+            "description": "Lost near Canteen. Contains ID card and some cash.",
+            "location": "Canteen Area",
+            "date": "2024-03-05",
+            "time": "13:30",
+            "contact": "9876543210",
+            "image": "/images/wallet_placeholder.jpg",
+            "status": "Open",
+            "aiTags": [
+                "wallet",
+                "leather",
+                "black"
+            ],
+            "matchProbability": 0
+        },
+        {
+            "id": "L002",
+            "type": "Found",
+            "item": "Water Bottle (Milton)",
+            "description": "Blue color bottle found in LT-2, 3rd row.",
+            "location": "LT-2",
+            "date": "2024-03-04",
+            "time": "11:00",
+            "contact": "Security Main Gate",
+            "image": "/images/bottle_found.jpg",
+            "status": "Open",
+            "aiTags": [
+                "bottle",
+                "blue",
+                "plastic"
+            ],
+            "matchProbability": 0.2
+        },
+        {
+            "id": "L003",
+            "type": "Lost",
+            "item": "Apple Airpods Pro (Right Ear)",
+            "description": "Dropped somewhere between Hostel and Library.",
+            "location": "Path from BH-1 to Library",
+            "date": "2024-03-03",
+            "time": "20:00",
+            "contact": "shauryak@nexus.edu.in",
+            "image": "/images/airpod_placeholder.jpg",
+            "status": "Resolved",
+            "aiTags": [
+                "electronics",
+                "white",
+                "earphone"
+            ],
+            "matchProbability": 1.0
+        },
+        {
+            "id": "L004",
+            "type": "Found",
+            "item": "Lab Coat",
+            "description": "White Lab coat with name tag 'Priya' found in Chemistry Lab.",
+            "location": "Chemistry Lab",
+            "date": "2024-03-05",
+            "time": "15:00",
+            "contact": "Lab Assistant",
+            "image": "/images/coat.jpg",
+            "status": "Open",
+            "aiTags": [
+                "clothing",
+                "white",
+                "coat"
+            ],
+            "matchProbability": 0.95
+        }
+    ]
+}

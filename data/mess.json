@@ -1,0 +1,346 @@
+{
+    "messMenu": {
+        "Monday": {
+            "Breakfast": {
+                "items": [
+                    "Aloo Paratha",
+                    "Curd",
+                    "Pickle",
+                    "Tea/Coffee"
+                ],
+                "type": "Veg",
+                "calories": 450,
+                "protein": "12g",
+                "rating": 4.5
+            },
+            "Lunch": {
+                "items": [
+                    "Rajma Masala",
+                    "Jeera Rice",
+                    "Mix Veg",
+                    "Roti",
+                    "Salad"
+                ],
+                "type": "Veg",
+                "calories": 700,
+                "protein": "18g",
+                "rating": 4.2
+            },
+            "Snacks": {
+                "items": [
+                    "Samosa",
+                    "Mint Chutney",
+                    "Tea"
+                ],
+                "type": "Veg",
+                "calories": 300,
+                "protein": "6g",
+                "rating": 4.8
+            },
+            "Dinner": {
+                "items": [
+                    "Egg Curry",
+                    "Dal Tadka",
+                    "Roti",
+                    "Rice",
+                    "Gulab Jamun"
+                ],
+                "type": "Non-Veg/Veg",
+                "calories": 650,
+                "protein": "22g",
+                "rating": 4.0
+            }
+        },
+        "Tuesday": {
+            "Breakfast": {
+                "items": [
+                    "Poha",
+                    "Sev",
+                    "Jalebi",
+                    "Milk"
+                ],
+                "type": "Veg",
+                "calories": 400,
+                "protein": "10g",
+                "rating": 3.8
+            },
+            "Lunch": {
+                "items": [
+                    "Kadhi Pakora",
+                    "Rice",
+                    "Aloo Gobhi",
+                    "Roti"
+                ],
+                "type": "Veg",
+                "calories": 650,
+                "protein": "14g",
+                "rating": 4.1
+            },
+            "Snacks": {
+                "items": [
+                    "Sándwich",
+                    "Tea"
+                ],
+                "type": "Veg",
+                "calories": 250,
+                "protein": "8g",
+                "rating": 3.5
+            },
+            "Dinner": {
+                "items": [
+                    "Matar Paneer",
+                    "Dal Fry",
+                    "Naan",
+                    "Rice",
+                    "Kheer"
+                ],
+                "type": "Veg",
+                "calories": 750,
+                "protein": "18g",
+                "rating": 4.7
+            }
+        },
+        "Wednesday": {
+            "Breakfast": {
+                "items": [
+                    "Idli",
+                    "Vada",
+                    "Sambhar",
+                    "Coconut Chutney"
+                ],
+                "type": "Veg",
+                "calories": 350,
+                "protein": "12g",
+                "rating": 4.6
+            },
+            "Lunch": {
+                "items": [
+                    "Black Chana",
+                    "Rice",
+                    "Seasonal Sabzi",
+                    "Roti",
+                    "Buttermilk"
+                ],
+                "type": "Veg",
+                "calories": 600,
+                "protein": "16g",
+                "rating": 3.9
+            },
+            "Snacks": {
+                "items": [
+                    "Bread Pakora",
+                    "Ketchup",
+                    "Tea"
+                ],
+                "type": "Veg",
+                "calories": 400,
+                "protein": "8g",
+                "rating": 4.3
+            },
+            "Dinner": {
+                "items": [
+                    "Chicken Biryani",
+                    "Veg Biryani",
+                    "Raita",
+                    "Salad"
+                ],
+                "type": "Non-Veg/Veg",
+                "calories": 800,
+                "protein": "30g",
+                "rating": 4.9
+            }
+        },
+        "Thursday": {
+            "Breakfast": {
+                "items": [
+                    "Puri Bhaji",
+                    "Halwa",
+                    "Tea"
+                ],
+                "type": "Veg",
+                "calories": 550,
+                "protein": "10g",
+                "rating": 4.4
+            },
+            "Lunch": {
+                "items": [
+                    "Soyabean Curry",
+                    "Dal Makhani",
+                    "Rice",
+                    "Roti"
+                ],
+                "type": "Veg",
+                "calories": 680,
+                "protein": "20g",
+                "rating": 4.0
+            },
+            "Snacks": {
+                "items": [
+                    "Maggi",
+                    "Coffee"
+                ],
+                "type": "Veg",
+                "calories": 320,
+                "protein": "6g",
+                "rating": 4.8
+            },
+            "Dinner": {
+                "items": [
+                    "Paneer Butter Masala",
+                    "Dal",
+                    "Roti",
+                    "Rice",
+                    "Fruit Custard"
+                ],
+                "type": "Veg",
+                "calories": 720,
+                "protein": "18g",
+                "rating": 4.6
+            }
+        },
+        "Friday": {
+            "Breakfast": {
+                "items": [
+                    "Methi Paratha",
+                    "Curd",
+                    "Tea"
+                ],
+                "type": "Veg",
+                "calories": 420,
+                "protein": "12g",
+                "rating": 4.1
+            },
+            "Lunch": {
+                "items": [
+                    "Chole Bhature",
+                    "Lassi",
+                    "Salad"
+                ],
+                "type": "Veg",
+                "calories": 850,
+                "protein": "15g",
+                "rating": 4.9
+            },
+            "Snacks": {
+                "items": [
+                    "Pasta",
+                    "Juice"
+                ],
+                "type": "Veg",
+                "calories": 350,
+                "protein": "8g",
+                "rating": 3.7
+            },
+            "Dinner": {
+                "items": [
+                    "Malai Kofta",
+                    "Dal",
+                    "Roti",
+                    "Rice",
+                    "Moong Dal Halwa"
+                ],
+                "type": "Veg",
+                "calories": 780,
+                "protein": "16g",
+                "rating": 4.5
+            }
+        },
+        "Saturday": {
+            "Breakfast": {
+                "items": [
+                    "Vermicelli Upma",
+                    "Chutney",
+                    "Tea"
+                ],
+                "type": "Veg",
+                "calories": 380,
+                "protein": "9g",
+                "rating": 3.6
+            },
+            "Lunch": {
+                "items": [
+                    "Khichdi",
+                    "Aloo Chokha",
+                    "Papad",
+                    "Pickle"
+                ],
+                "type": "Veg",
+                "calories": 500,
+                "protein": "12g",
+                "rating": 3.5
+            },
+            "Snacks": {
+                "items": [
+                    "Burger",
+                    "Cold Drink"
+                ],
+                "type": "Veg",
+                "calories": 500,
+                "protein": "10g",
+                "rating": 4.2
+            },
+            "Dinner": {
+                "items": [
+                    "Mix Veg",
+                    "Dal",
+                    "Roti",
+                    "Rice",
+                    "Ice Cream"
+                ],
+                "type": "Veg",
+                "calories": 600,
+                "protein": "14g",
+                "rating": 4.7
+            }
+        },
+        "Sunday": {
+            "Breakfast": {
+                "items": [
+                    "Masala Dosa",
+                    "Sambhar",
+                    "Chutney",
+                    "Filter Coffee"
+                ],
+                "type": "Veg",
+                "calories": 450,
+                "protein": "10g",
+                "rating": 4.8
+            },
+            "Lunch": {
+                "items": [
+                    "Paneer Bhurji",
+                    "Dal",
+                    "Rice",
+                    "Roti"
+                ],
+                "type": "Veg",
+                "calories": 650,
+                "protein": "22g",
+                "rating": 4.3
+            },
+            "Snacks": {
+                "items": [
+                    "Corn Chaat",
+                    "Tea"
+                ],
+                "type": "Veg",
+                "calories": 200,
+                "protein": "5g",
+                "rating": 3.9
+            },
+            "Dinner": {
+                "items": [
+                    "Butter Chicken",
+                    "Paneer Tikka Masala",
+                    "Naan",
+                    "Jeera Rice",
+                    "Brownie"
+                ],
+                "type": "Non-Veg/Veg",
+                "calories": 900,
+                "protein": "35g",
+                "rating": 5.0
+            }
+        }
+    }
+}

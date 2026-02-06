@@ -1,0 +1,136 @@
+[
+    {
+        "id": "P001",
+        "name": "Third Wave Coffee",
+        "type": "Cafe",
+        "location": "Sector 35, Chandigarh",
+        "distance": "45 km",
+        "rating": 4.5,
+        "vibe": [
+            "Chill",
+            "Study-friendly",
+            "Premium"
+        ],
+        "avgCost": 600,
+        "discount": "10% for Students",
+        "crowdPrediction": "Moderate",
+        "aiScore": 9.2
+    },
+    {
+        "id": "P002",
+        "name": "Haveli Ropar",
+        "type": "Restaurant",
+        "location": "Rupnagar Highway",
+        "distance": "5 km",
+        "rating": 4.2,
+        "vibe": [
+            "Family",
+            "Traditional",
+            "Busy"
+        ],
+        "avgCost": 800,
+        "discount": "None",
+        "crowdPrediction": "High",
+        "aiScore": 8.5
+    },
+    {
+        "id": "P003",
+        "name": "Satluj River Front",
+        "type": "Hangout",
+        "location": "Rupnagar",
+        "distance": "3 km",
+        "rating": 4.6,
+        "vibe": [
+            "Nature",
+            "Sunset",
+            "Peaceful"
+        ],
+        "avgCost": 0,
+        "discount": "Free",
+        "crowdPrediction": "Low",
+        "aiScore": 9.5
+    },
+    {
+        "id": "P004",
+        "name": "Elante Mall",
+        "type": "Shopping",
+        "location": "Chandigarh",
+        "distance": "50 km",
+        "rating": 4.7,
+        "vibe": [
+            "Party",
+            "Shopping",
+            "Crowded"
+        ],
+        "avgCost": 1500,
+        "discount": "Various Brand Offers",
+        "crowdPrediction": "Very High",
+        "aiScore": 8.8
+    },
+    {
+        "id": "P005",
+        "name": "IIT Ropar Main Library",
+        "type": "Study Spot",
+        "location": "Campus",
+        "distance": "0 km",
+        "rating": 4.9,
+        "vibe": [
+            "Silent",
+            "Focused",
+            "AC"
+        ],
+        "avgCost": 0,
+        "discount": "Free",
+        "crowdPrediction": "Moderate",
+        "aiScore": 9.8
+    },
+    {
+        "id": "P006",
+        "name": "Brew & Bites",
+        "type": "Cafe",
+        "location": "Bela Chowk, Ropar",
+        "distance": "2 km",
+        "rating": 3.8,
+        "vibe": [
+            "Budget",
+            "Snacks"
+        ],
+        "avgCost": 200,
+        "discount": "15% with ID",
+        "crowdPrediction": "Low",
+        "aiScore": 7.5
+    },
+    {
+        "id": "P007",
+        "name": "Sukhna Lake",
+        "type": "Tourist Spot",
+        "location": "Chandigarh",
+        "distance": "48 km",
+        "rating": 4.8,
+        "vibe": [
+            "Boating",
+            "Walking",
+            "Scenic"
+        ],
+        "avgCost": 100,
+        "discount": "None",
+        "crowdPrediction": "High",
+        "aiScore": 9.0
+    },
+    {
+        "id": "P008",
+        "name": "Dominos Pizza",
+        "type": "Restaurant",
+        "location": "Ropar City",
+        "distance": "2.5 km",
+        "rating": 4.0,
+        "vibe": [
+            "Fast Food",
+            "Group"
+        ],
+        "avgCost": 400,
+        "discount": "Everyday Value",
+        "crowdPrediction": "Moderate",
+        "aiScore": 8.0
+    }
+]

@@ -1,0 +1,52 @@
+[
+    {
+        "studentId": "U001",
+        "semester": 3,
+        "attendancePct": 85,
+        "avgSleepHours": 6.5,
+        "libraryHoursPerWeek": 12,
+        "assignmentSubmissionDelayAvg": 0.5,
+        "gpa": 8.8,
+        "burnoutRiskScore": 0.3
+    },
+    {
+        "studentId": "U002",
+        "semester": 3,
+        "attendancePct": 95,
+        "avgSleepHours": 7.5,
+        "libraryHoursPerWeek": 20,
+        "assignmentSubmissionDelayAvg": -1.0,
+        "gpa": 9.2,
+        "burnoutRiskScore": 0.2
+    },
+    {
+        "studentId": "U003",
+        "semester": 5,
+        "attendancePct": 60,
+        "avgSleepHours": 5.0,
+        "libraryHoursPerWeek": 4,
+        "assignmentSubmissionDelayAvg": 2.5,
+        "gpa": 6.8,
+        "burnoutRiskScore": 0.8
+    },
+    {
+        "studentId": "U007",
+        "semester": 3,
+        "attendancePct": 78,
+        "avgSleepHours": 5.5,
+        "libraryHoursPerWeek": 8,
+        "assignmentSubmissionDelayAvg": 1.0,
+        "gpa": 7.5,
+        "burnoutRiskScore": 0.6
+    },
+    {
+        "studentId": "U011",
+        "semester": 7,
+        "attendancePct": 45,
+        "avgSleepHours": 9.0,
+        "libraryHoursPerWeek": 2,
+        "assignmentSubmissionDelayAvg": 3.0,
+        "gpa": 6.5,
+        "burnoutRiskScore": 0.1
+    }
+]

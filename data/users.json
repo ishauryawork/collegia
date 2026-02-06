@@ -1,0 +1,254 @@
+[
+    {
+        "id": "U001",
+        "name": "Shaurya Kapoor",
+        "rollNo": "2022CSB1101",
+        "branch": "CSE",
+        "semester": 4,
+        "type": "Hosteller",
+        "hostel": "Bhabha House",
+        "interests": [
+            "AI",
+            "Full Stack Dev",
+            "Gaming"
+        ],
+        "skills": [
+            "React",
+            "Node.js",
+            "Python"
+        ],
+        "foodPreference": "Non-Veg",
+        "sleepSchedule": "2 AM - 9 AM",
+        "travelFrequency": "Weekly"
+    },
+    {
+        "id": "U002",
+        "name": "Aditi Verma",
+        "rollNo": "2022EEB1045",
+        "branch": "Electrical",
+        "semester": 4,
+        "type": "Day Scholar",
+        "hostel": null,
+        "interests": [
+            "Robotics",
+            "IoT",
+            "Badminton"
+        ],
+        "skills": [
+            "Arduino",
+            "C++",
+            "Circuit Design"
+        ],
+        "foodPreference": "Veg",
+        "sleepSchedule": "11 PM - 7 AM",
+        "travelFrequency": "Daily"
+    },
+    {
+        "id": "U003",
+        "name": "Rohan Das",
+        "rollNo": "2021MEB1022",
+        "branch": "Mechanical",
+        "semester": 6,
+        "type": "Hosteller",
+        "hostel": "Raman House",
+        "interests": [
+            "Automobiles",
+            "CAD",
+            "Photography"
+        ],
+        "skills": [
+            "SolidWorks",
+            "AutoCAD",
+            "Lightroom"
+        ],
+        "foodPreference": "Veg",
+        "sleepSchedule": "1 AM - 8 AM",
+        "travelFrequency": "Monthly"
+    },
+    {
+        "id": "U004",
+        "name": "Sneha Iyer",
+        "rollNo": "2023CSB1156",
+        "branch": "CSE",
+        "semester": 2,
+        "type": "Hosteller",
+        "hostel": "Sarojini House",
+        "interests": [
+            "Literature",
+            "Debating",
+            "Java"
+        ],
+        "skills": [
+            "Public Speaking",
+            "Writing",
+            "Java"
+        ],
+        "foodPreference": "Eggetarian",
+        "sleepSchedule": "12 AM - 7 AM",
+        "travelFrequency": "Semester Break"
+    },
+    {
+        "id": "U005",
+        "name": "Vikram Singh",
+        "rollNo": "2020CEB1089",
+        "branch": "Civil",
+        "semester": 8,
+        "type": "Day Scholar",
+        "hostel": null,
+        "interests": [
+            "Structures",
+            "Cricket",
+            "Politics"
+        ],
+        "skills": [
+            "Staad Pro",
+            "Leadership",
+            "Management"
+        ],
+        "foodPreference": "Non-Veg",
+        "sleepSchedule": "11 PM - 6 AM",
+        "travelFrequency": "Daily"
+    },
+    {
+        "id": "U006",
+        "name": "Ananya Gupta",
+        "rollNo": "2022ECB1033",
+        "branch": "ECE",
+        "semester": 4,
+        "type": "Hosteller",
+        "hostel": "Gargi House",
+        "interests": [
+            "VLSI",
+            "Dance",
+            "Music"
+        ],
+        "skills": [
+            "Verilog",
+            "Matlab",
+            "Dancing"
+        ],
+        "foodPreference": "Jain",
+        "sleepSchedule": "2 AM - 10 AM",
+        "travelFrequency": "Bi-weekly"
+    },
+    {
+        "id": "U007",
+        "name": "Kabir Mehta",
+        "rollNo": "2022CSB1112",
+        "branch": "CSE",
+        "semester": 4,
+        "type": "Hosteller",
+        "hostel": "Bhabha House",
+        "interests": [
+            "Cybersecurity",
+            "Gaming"
+        ],
+        "skills": [
+            "Kali Linux",
+            "Ethical Hacking"
+        ],
+        "foodPreference": "Veg",
+        "sleepSchedule": "3 AM - 11 AM",
+        "travelFrequency": "Monthly"
+    },
+    {
+        "id": "U008",
+        "name": "Meera Nair",
+        "rollNo": "2023EEB1050",
+        "branch": "Electrical",
+        "semester": 2,
+        "type": "Hosteller",
+        "hostel": "Sarojini House",
+        "interests": [
+            "Power Systems",
+            "Yoga"
+        ],
+        "skills": [
+            "Python",
+            "Meditation"
+        ],
+        "foodPreference": "Veg",
+        "sleepSchedule": "10 PM - 6 AM",
+        "travelFrequency": "Semester Break"
+    },
+    {
+        "id": "U009",
+        "name": "Arjun Reddy",
+        "rollNo": "2021MEB1077",
+        "branch": "Mechanical",
+        "semester": 6,
+        "type": "Day Scholar",
+        "hostel": null,
+        "interests": [
+            "Robotics",
+            "Football"
+        ],
+        "skills": [
+            "ROS",
+            "Python"
+        ],
+        "foodPreference": "Non-Veg",
+        "sleepSchedule": "12 AM - 7 AM",
+        "travelFrequency": "Daily"
+    },
+    {
+        "id": "U010",
+        "name": "Priya Sharma",
+        "rollNo": "2022CEB1011",
+        "branch": "Civil",
+        "semester": 4,
+        "type": "Hosteller",
+        "hostel": "Gargi House",
+        "interests": [
+            "Environment",
+            "Art"
+        ],
+        "skills": [
+            "Painting",
+            "AutoCAD"
+        ],
+        "foodPreference": "Veg",
+        "sleepSchedule": "11 PM - 7 AM",
+        "travelFrequency": "Weekly"
+    },
+    {
+        "id": "U011",
+        "name": "Rajesh Kumar",
+        "rollNo": "2020CSB1005",
+        "branch": "CSE",
+        "semester": 8,
+        "type": "Hosteller",
+        "hostel": "Raman House",
+        "interests": [
+            "Cloud Computing",
+            "Cricket"
+        ],
+        "skills": [
+            "AWS",
+            "Docker"
+        ],
+        "foodPreference": "Non-Veg",
+        "sleepSchedule": "2 AM - 9 AM",
+        "travelFrequency": "Monthly"
+    },
+    {
+        "id": "U012",
+        "name": "Simran Kaur",
+        "rollNo": "2023ECB1090",
+        "branch": "ECE",
+        "semester": 2,
+        "type": "Day Scholar",
+        "hostel": null,
+        "interests": [
+            "Embedded Systems",
+            "Singing"
+        ],
+        "skills": [
+            "C",
+            "Singing"
+        ],
+        "foodPreference": "Veg",
+        "sleepSchedule": "11 PM - 7 AM",
+        "travelFrequency": "Daily"
+    }
+]

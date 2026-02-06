@@ -1,0 +1,319 @@
+{
+    "timetables": {
+        "CSE": {
+            "Monday": [
+                {
+                    "period": 1,
+                    "time": "10:00 - 10:50",
+                    "subject": "Data Structures",
+                    "prof": "Dr. Sharma",
+                    "room": "LT-2",
+                    "type": "Lecture"
+                },
+                {
+                    "period": 2,
+                    "time": "11:00 - 11:50",
+                    "subject": "Digital Electronics",
+                    "prof": "Prof. Verma",
+                    "room": "LT-2",
+                    "type": "Lecture"
+                },
+                {
+                    "period": 3,
+                    "time": "12:00 - 12:50",
+                    "subject": "Mathematics III",
+                    "prof": "Dr. Gupta",
+                    "room": "LT-2",
+                    "type": "Lecture"
+                },
+                {
+                    "period": 4,
+                    "time": "13:00 - 14:00",
+                    "subject": "Lunch Break",
+                    "prof": "-",
+                    "room": "-",
+                    "type": "Break"
+                },
+                {
+                    "period": 5,
+                    "time": "14:00 - 14:50",
+                    "subject": "Python Programming",
+                    "prof": "Dr. A. Singh",
+                    "room": "CS-Lab-1",
+                    "type": "Lab"
+                },
+                {
+                    "period": 6,
+                    "time": "15:00 - 15:50",
+                    "subject": "Python Programming",
+                    "prof": "Dr. A. Singh",
+                    "room": "CS-Lab-1",
+                    "type": "Lab"
+                },
+                {
+                    "period": 7,
+                    "time": "16:00 - 16:50",
+                    "subject": "Library / Self Study",
+                    "prof": "-",
+                    "room": "-",
+                    "type": "Self"
+                }
+            ],
+            "Tuesday": [
+                {
+                    "period": 1,
+                    "time": "10:00 - 10:50",
+                    "subject": "DBMS",
+                    "prof": "Ms. R. Kaur",
+                    "room": "LT-2",
+                    "type": "Lecture"
+                },
+                {
+                    "period": 2,
+                    "time": "11:00 - 11:50",
+                    "subject": "Operating Systems",
+                    "prof": "Dr. P. Kumar",
+                    "room": "LT-2",
+                    "type": "Lecture"
+                },
+                {
+                    "period": 3,
+                    "time": "12:00 - 12:50",
+                    "subject": "Data Structures",
+                    "prof": "Dr. Sharma",
+                    "room": "LT-2",
+                    "type": "Lecture"
+                },
+                {
+                    "period": 4,
+                    "time": "13:00 - 14:00",
+                    "subject": "Lunch Break",
+                    "prof": "-",
+                    "room": "-",
+                    "type": "Break"
+                },
+                {
+                    "period": 5,
+                    "time": "14:00 - 14:50",
+                    "subject": "Digital Electronics Lab",
+                    "prof": "Prof. Verma",
+                    "room": "HW-Lab-2",
+                    "type": "Lab"
+                },
+                {
+                    "period": 6,
+                    "time": "15:00 - 15:50",
+                    "subject": "Digital Electronics Lab",
+                    "prof": "Prof. Verma",
+                    "room": "HW-Lab-2",
+                    "type": "Lab"
+                },
+                {
+                    "period": 7,
+                    "time": "16:00 - 16:50",
+                    "subject": "Club Activities",
+                    "prof": "-",
+                    "room": "SAC",
+                    "type": "Activity"
+                }
+            ],
+            "Wednesday": [
+                {
+                    "period": 1,
+                    "time": "10:00 - 10:50",
+                    "subject": "Mathematics III",
+                    "prof": "Dr. Gupta",
+                    "room": "LT-2",
+                    "type": "Lecture"
+                },
+                {
+                    "period": 2,
+                    "time": "11:00 - 11:50",
+                    "subject": "Computer Networks",
+                    "prof": "Dr. S. Reddy",
+                    "room": "LT-2",
+                    "type": "Lecture"
+                },
+                {
+                    "period": 3,
+                    "time": "12:00 - 12:50",
+                    "subject": "DBMS",
+                    "prof": "Ms. R. Kaur",
+                    "room": "LT-2",
+                    "type": "Lecture"
+                },
+                {
+                    "period": 4,
+                    "time": "13:00 - 14:00",
+                    "subject": "Lunch Break",
+                    "prof": "-",
+                    "room": "-",
+                    "type": "Break"
+                },
+                {
+                    "period": 5,
+                    "time": "14:00 - 14:50",
+                    "subject": "Soft Skills",
+                    "prof": "Mr. B. Das",
+                    "room": "Sem-Hall",
+                    "type": "Lecture"
+                },
+                {
+                    "period": 6,
+                    "time": "15:00 - 15:50",
+                    "subject": "Sports / Gym",
+                    "prof": "-",
+                    "room": "Ground",
+                    "type": "Activity"
+                }
+            ],
+            "Thursday": [
+                {
+                    "period": 1,
+                    "time": "10:00 - 10:50",
+                    "subject": "Operating Systems",
+                    "prof": "Dr. P. Kumar",
+                    "room": "LT-2",
+                    "type": "Lecture"
+                },
+                {
+                    "period": 2,
+                    "time": "11:00 - 11:50",
+                    "subject": "Computer Networks",
+                    "prof": "Dr. S. Reddy",
+                    "room": "LT-2",
+                    "type": "Lecture"
+                },
+                {
+                    "period": 3,
+                    "time": "12:00 - 12:50",
+                    "subject": "Tutorial: Maths",
+                    "prof": "Dr. Gupta",
+                    "room": "TR-101",
+                    "type": "Tutorial"
+                },
+                {
+                    "period": 4,
+                    "time": "13:00 - 14:00",
+                    "subject": "Lunch Break",
+                    "prof": "-",
+                    "room": "-",
+                    "type": "Break"
+                },
+                {
+                    "period": 5,
+                    "time": "14:00 - 15:50",
+                    "subject": "DBMS Lab",
+                    "prof": "Ms. R. Kaur",
+                    "room": "CS-Lab-3",
+                    "type": "Lab"
+                }
+            ],
+            "Friday": [
+                {
+                    "period": 1,
+                    "time": "10:00 - 10:50",
+                    "subject": "Data Structures",
+                    "prof": "Dr. Sharma",
+                    "room": "LT-2",
+                    "type": "Lecture"
+                },
+                {
+                    "period": 2,
+                    "time": "11:00 - 11:50",
+                    "subject": "Environmental Science",
+                    "prof": "Guest Faculty",
+                    "room": "LT-2",
+                    "type": "Lecture"
+                },
+                {
+                    "period": 3,
+                    "time": "12:00 - 16:50",
+                    "subject": "Project Work / Hackathon Prep",
+                    "prof": "-",
+                    "room": "Innovation Center",
+                    "type": "Practical"
+                }
+            ]
+        },
+        "ECE": {
+            "Monday": [
+                {
+                    "period": 1,
+                    "time": "10:00 - 10:50",
+                    "subject": "Signals & Systems",
+                    "prof": "Dr. K. Rao",
+                    "room": "LT-4",
+                    "type": "Lecture"
+                },
+                {
+                    "period": 2,
+                    "time": "11:00 - 11:50",
+                    "subject": "Analog Circuits",
+                    "prof": "Mrs. L. Iyer",
+                    "room": "LT-4",
+                    "type": "Lecture"
+                }
+                /* ... abbreviated for brevity in mock ... */
+            ]
+        }
+    },
+    "assignments": [
+        {
+            "id": "A101",
+            "subject": "Data Structures",
+            "title": "Implement AVL Tree Rotations",
+            "difficulty": "Hard",
+            "dueDate": "2024-03-10",
+            "status": "Pending",
+            "description": "Write a C++ program to implement all 4 rotation cases for AVL trees.",
+            "maxMarks": 20
+        },
+        {
+            "id": "A102",
+            "subject": "Operating Systems",
+            "title": "Process Scheduling Algorithms",
+            "difficulty": "Medium",
+            "dueDate": "2024-03-12",
+            "status": "Submitted",
+            "description": "Simulate FCFS, SJF, and Round Robin scheduling in Python.",
+            "maxMarks": 15
+        },
+        {
+            "id": "A103",
+            "subject": "Mathematics III",
+            "title": "Laplace Transforms Problem Set",
+            "difficulty": "Easy",
+            "dueDate": "2024-03-08",
+            "status": "Late",
+            "description": "Complete exercise 4.2 from the textbook questions 1-15.",
+            "maxMarks": 10
+        },
+        {
+            "id": "A104",
+            "subject": "Computer Networks",
+            "title": "Subnetting Practice",
+            "difficulty": "Medium",
+            "dueDate": "2024-03-15",
+            "status": "Pending",
+            "description": "Design a subnet for an organization with 4 departments.",
+            "maxMarks": 20
+        }
+    ],
+    "exams": [
+        {
+            "subject": "Data Structures",
+            "date": "2024-04-10",
+            "time": "10:00 AM",
+            "venue": "Exam Hall A",
+            "syllabus": "Trees, Graphs, Hashing"
+        },
+        {
+            "subject": "DBMS",
+            "date": "2024-04-14",
+            "time": "10:00 AM",
+            "venue": "Exam Hall B",
+            "syllabus": "Normalization, SQL, Transaction Control"
+        }
+    ]
+}

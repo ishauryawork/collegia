@@ -1,0 +1,252 @@
+[
+    {
+        "id": "E001",
+        "sender": "dean.academics@nexus.edu.in",
+        "subject": "URGENT: Mid-Semester Exam Schedule Changes",
+        "body": "Dear Students, Please note that owing to the upcoming state elections, the Mid-Semester examination schedule for all B.Tech streams has been revised. The exams originally scheduled for 12th March will now be held on 20th March. The timings remain unchanged (10:00 AM - 1:00 PM). Please verify your seating arrangement on the notice board. Strict disciplinary action will be taken against use of unfair means.",
+        "summary": "Mid-Sem exams postponed to 20th March due to elections; check seating plan.",
+        "category": "Academic",
+        "priority": "High",
+        "deadline": "2024-03-20"
+    },
+    {
+        "id": "E002",
+        "sender": "placement.cell@nexus.edu.in",
+        "subject": "Google India - Software Engineer Intership Drive",
+        "body": "Greetings! We are excited to announce that Google India will be visiting our campus for hiring Summer Interns (2025 Batch) on 15th April. Eligibility: CSE/ECE/EE with CGPA > 8.0. No active backlogs allowed. Interested students must register on the T&P portal by 10th April, 5:00 PM. The selection process will include a Coding Round followed by 2 Technical Interviews.",
+        "summary": "Google Internship Drive on 15th April; register by 10th April.",
+        "category": "Placement",
+        "priority": "High",
+        "deadline": "2024-04-10"
+    },
+    {
+        "id": "E003",
+        "sender": "warden.bh1@nexus.edu.in",
+        "subject": "Warning: Excessive Noise and Late Night Disturbance",
+        "body": "It has come to my notice that students in Block A are playing loud music and creating disturbance post 11:00 PM. This is a violation of hostel rules. Repeated offenses will lead to a fine of Rs. 1000 and confiscation of audio equipment. Please maintain silence and decorum.",
+        "summary": "Loud music banned after 11 PM; violators will be fined Rs. 1000.",
+        "category": "Hostel",
+        "priority": "Medium",
+        "deadline": null
+    },
+    {
+        "id": "E004",
+        "sender": "library@nexus.edu.in",
+        "subject": "Overdue Book Notice: Introduction to Algorithms",
+        "body": "Dear Shaurya, The book 'Introduction to Algorithms' (Acc No. 4521) issued on 20th Feb is now overdue. Please return it by tomorrow to avoid a late fee of Rs. 5 per day. If you wish to reissue it, please visit the counter.",
+        "summary": "Return 'Introduction to Algorithms' by tomorrow to avoid fines.",
+        "category": "Library",
+        "priority": "Medium",
+        "deadline": "2024-03-07"
+    },
+    {
+        "id": "E005",
+        "sender": "cultural.club@nexus.edu.in",
+        "subject": "Invitation: Annual Tech-Fest 'Nebula 2024' Volunteers",
+        "body": "Hey everyone, registrations are open for the core team of Nebula 2024! We are looking for volunteers in Design, Marketing, and Logistics. This is a great opportunity to earn ECA points and certificates. Fill the Google Form attached by Friday.",
+        "summary": "Volunteer for Tech-Fest 'Nebula 2024' by Friday to earn ECA points.",
+        "category": "Event",
+        "priority": "Low",
+        "deadline": "2024-03-08"
+    },
+    {
+        "id": "E006",
+        "sender": "accounts@nexus.edu.in",
+        "subject": "Reminder: Semester Fee Payment",
+        "body": "This is a reminder to pay the remaining tuition fee for the Spring 2024 semester. The last date is 30th March. Late payment will attract a penalty of Rs. 500/week. Ignore if already paid.",
+        "summary": "Pay tuition fee by 30th March to avoid penalties.",
+        "category": "Admin",
+        "priority": "High",
+        "deadline": "2024-03-30"
+    },
+    {
+        "id": "E007",
+        "sender": "gymkhana@nexus.edu.in",
+        "subject": "Inter-Hostel Cricket Tournament Schedule",
+        "body": "The fixtures for the Inter-Hostel Cricket Tournament starting 12th March are released. BH-1 plays BH-3 in the opening match at 4 PM. Requirement: Full kit and white uniform.",
+        "summary": "Inter-Hostel Cricket starts 12th March; BH-1 vs BH-3 at 4 PM.",
+        "category": "Sports",
+        "priority": "Low",
+        "deadline": "2024-03-12"
+    },
+    {
+        "id": "E008",
+        "sender": "prof.verma@nexus.edu.in",
+        "subject": "Extra Class: Digital Electronics",
+        "body": "Since I will be on leave next Monday, I will conduct an extra class for Digital Electronics this Saturday at 11 AM in LT-4 to cover the pending Flip-Flop topics. Attendance is mandatory.",
+        "summary": "Extra class for Digital Electronics this Saturday at 11 AM in LT-4.",
+        "category": "Academic",
+        "priority": "Medium",
+        "deadline": "2024-03-09"
+    },
+    {
+        "id": "E009",
+        "sender": "mess.committee@nexus.edu.in",
+        "subject": "Mess Menu Survey for April",
+        "body": "We are finalizing the menu for April. Please vote for your preferred Sunday specials and evening snacks using the link below. Survey closes on 15th March.",
+        "summary": "Vote for April Mess Menu by 15th March.",
+        "category": "Mess",
+        "priority": "Low",
+        "deadline": "2024-03-15"
+    },
+    {
+        "id": "E010",
+        "sender": "scholarships@nexus.edu.in",
+        "subject": "Merit-cum-Means Scholarship List Declared",
+        "body": "The list of students selected for the MCM Scholarship 2023-24 has been uploaded on the institute website. Selected students must submit their bank details to the Accounts Section by 25th March.",
+        "summary": "MCM Scholarship list out; submit bank details by 25th March.",
+        "category": "Admin",
+        "priority": "Medium",
+        "deadline": "2024-03-25"
+    },
+    {
+        "id": "E011",
+        "sender": "security@nexus.edu.in",
+        "subject": "Lost ID Card Found",
+        "body": "An ID card belonging to Rahul Sharma (2021CSB1098) was found near the Cafeteria. Please collect it from the Main Gate Security Office.",
+        "summary": "ID card of Rahul Sharma found; collect from Security Office.",
+        "category": "Lost & Found",
+        "priority": "Low",
+        "deadline": null
+    },
+    {
+        "id": "E012",
+        "sender": "director@nexus.edu.in",
+        "subject": "Holiday Declaration - Holi",
+        "body": "The institute will remain closed on 25th March on account of Holi. Classes will resume from 26th March. Happy Holi to all!",
+        "summary": "Institute closed on 25th March for Holi.",
+        "category": "Admin",
+        "priority": "Low",
+        "deadline": null
+    },
+    {
+        "id": "E013",
+        "sender": "hackathon.club@nexus.edu.in",
+        "subject": "Hack-a-Bit 2024: Registration Open!",
+        "body": "Join us for 36 hours of non-stop coding! Prizepool: Rs. 1 Lakh. Themes: AI, Blockchain, HealthTech. Date: 5th-7th April. Register as a team of 3-4.",
+        "summary": "Register for Hack-a-Bit 2024 (5-7 April) now.",
+        "category": "Event",
+        "priority": "Medium",
+        "deadline": "2024-04-05"
+    },
+    {
+        "id": "E014",
+        "sender": "admin@nexus.edu.in",
+        "subject": "Wi-Fi Maintenance Schedule",
+        "body": "Network connectivity in Boys Hostel 2 and 3 will be down for maintenance on Sunday (10th March) from 10 AM to 2 PM. We regret the inconvenience.",
+        "summary": "Wi-Fi down in BH-2 & BH-3 on Sunday 10am-2pm.",
+        "category": "Admin",
+        "priority": "Medium",
+        "deadline": "2024-03-10"
+    },
+    {
+        "id": "E015",
+        "sender": "transport@nexus.edu.in",
+        "subject": "Bus Service to City Center",
+        "body": "A special bus has been arranged on Saturdays leaving from Main Gate at 5 PM for students wishing to visit the City Center Mall. Return trip is at 9 PM.",
+        "summary": "Saturday bus to City Center starts at 5 PM.",
+        "category": "Transport",
+        "priority": "Low",
+        "deadline": null
+    },
+    {
+        "id": "E016",
+        "sender": "exam.cell@nexus.edu.in",
+        "subject": "Re-evaluation Results: Autumn 2023",
+        "body": "The results for the re-evaluation applications for Autumn 2023 semester have been declared. Check your updated grades on the portal.",
+        "summary": "Re-evaluation results for Autumn '23 declared.",
+        "category": "Academic",
+        "priority": "Medium",
+        "deadline": null
+    },
+    {
+        "id": "E017",
+        "sender": "alumni.relation@nexus.edu.in",
+        "subject": "Guest Lecture by Mr. Satya Nadella (Alumnus)",
+        "body": "We are honored to host our distinguished alumnus for a virtual fireside chat on 'The Future of AI' this Friday at 6 PM in the Auditorium. Seating is on a first-come basis.",
+        "summary": "Guest lecture by Mr. Satya Nadella this Friday at 6 PM.",
+        "category": "Event",
+        "priority": "High",
+        "deadline": "2024-03-08"
+    },
+    {
+        "id": "E018",
+        "sender": "health.center@nexus.edu.in",
+        "subject": "Free Eye Checkup Camp",
+        "body": "A free eye checkup camp is being organized at the Health Center on Wednesday. Students can visit between 9 AM to 5 PM.",
+        "summary": "Free eye checkup camp on Wednesday, 9 AM - 5 PM.",
+        "category": "Health",
+        "priority": "Low",
+        "deadline": null
+    },
+    {
+        "id": "E019",
+        "sender": "music.club@nexus.edu.in",
+        "subject": "Auditions for 'Rhythm' Band",
+        "body": "Looking for a drummer and lead guitarist! Auditions are open today at the Music Room, SAC, from 6 PM onwards.",
+        "summary": "Band auditions for drummer/guitarist today at 6 PM.",
+        "category": "Club",
+        "priority": "Low",
+        "deadline": null
+    },
+    {
+        "id": "E020",
+        "sender": "hostel.office@nexus.edu.in",
+        "subject": "Room Allocation for Next Year",
+        "body": "The room allocation process for the upcoming academic year begins next week. Preference forms will be available on the portal from Monday.",
+        "summary": "Room allocation forms available from next Monday.",
+        "category": "Hostel",
+        "priority": "Medium",
+        "deadline": null
+    },
+    {
+        "id": "E021",
+        "sender": "dean.sw@nexus.edu.in",
+        "subject": "Ban on Motorized Vehicles",
+        "body": "Usage of motorized vehicles by first-year students inside the campus is strictly prohibited effective immediately.",
+        "summary": "First-year students banned from using motorized vehicles on campus.",
+        "category": "Admin",
+        "priority": "High",
+        "deadline": null
+    },
+    {
+        "id": "E022",
+        "sender": "counselling@nexus.edu.in",
+        "subject": "Mental Health Workshops",
+        "body": "Join our 'Beat the Exam Stress' workshop this Saturday at 4 PM.",
+        "summary": "Stress management workshop this Saturday at 4 PM.",
+        "category": "Health",
+        "priority": "Medium",
+        "deadline": "2024-03-09"
+    },
+    {
+        "id": "E023",
+        "sender": "coding.club@nexus.edu.in",
+        "subject": "CodeChef Contest Tonight",
+        "body": "Don't forget the monthly coding challenge starts at 8 PM tonight on CodeChef.",
+        "summary": "CodeChef contest starts tonight at 8 PM.",
+        "category": "Academic",
+        "priority": "Low",
+        "deadline": "2024-03-06"
+    },
+    {
+        "id": "E024",
+        "sender": "mess.warden@nexus.edu.in",
+        "subject": "Special Dinner for Independence Day",
+        "body": "A special gala dinner is arranged for 15th August.",
+        "summary": "Special dinner on 15th August.",
+        "category": "Mess",
+        "priority": "Low",
+        "deadline": null
+    },
+    {
+        "id": "E025",
+        "sender": "lost.found@nexus.edu.in",
+        "subject": "FOUND: Bluetooth Speaker",
+        "body": "A JBL speaker was found in LT-1. Contact security.",
+        "summary": "JBL speaker found in LT-1.",
+        "category": "Lost & Found",
+        "priority": "Low",
+        "deadline": null
+    }
+]

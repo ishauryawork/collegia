@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  FACULTY
+  ADMIN
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  EXCUSED
+}
+
+enum MealType {
+  BREAKFAST
+  LUNCH
+  SNACKS
+  DINNER
+}
+
+enum ItemStatus {
+  AVAILABLE
+  SOLD
+  RESERVED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  name         String?
+  password     String   // Mock or Hashed
+  role         Role     @default(STUDENT)
+  rollNumber   String?  @unique
+  course       String?  // e.g., "B.E. CSE"
+  section      String?  // e.g., "25BCS-420"
+  
+  // Relations
+  attendance   Attendance[]
+  listings     MarketItem[]
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Subject {
+  id          String       @id @default(uuid())
+  code        String       @unique // e.g., "CS301"
+  name        String
+  credits     Int
+  
+  // Relations
+  attendance  Attendance[]
+}
+
+model Attendance {
+  id          String           @id @default(uuid())
+  date        DateTime
+  status      AttendanceStatus
+  
+  // Relations
+  studentId   String
+  student     User             @relation(fields: [studentId], references: [id])
+  subjectId   String
+  subject     Subject          @relation(fields: [subjectId], references: [id])
+
+  createdAt   DateTime         @default(now())
+}
+
+model MessMenu {
+  id          String   @id @default(uuid())
+  date        DateTime
+  meal        MealType
+  items       String   // Comma separated or JSON
+  rating      Float?   // Average rating
+  isLive      Boolean  @default(false)
+  
+  createdAt   DateTime @default(now())
+}
+
+model MarketItem {
+  id          String     @id @default(uuid())
+  title       String
+  description String
+  price       Float
+  images      String[]
+  category    String
+  status      ItemStatus @default(AVAILABLE)
+  
+  // Relations
+  sellerId    String
+  seller      User       @relation(fields: [sellerId], references: [id])
+  
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}

@@ -1,0 +1,35 @@
+{
+    "liveStats": {
+        "timestamp": "2024-03-06T16:05:00Z",
+        "messCrowd": {
+            "level": "High",
+            "occupancyPct": 85,
+            "waitTime": "15 mins",
+            "trend": "Increasing"
+        },
+        "libraryOccupancy": {
+            "level": "Moderate",
+            "occupancyPct": 45,
+            "quietZone": "Available",
+            "trend": "Stable"
+        },
+        "gymCrowd": {
+            "level": "Low",
+            "occupancyPct": 20,
+            "machinesAvailable": "Most",
+            "trend": "Decreasing"
+        },
+        "wifiStatus": {
+            "hostel1": "Online",
+            "hostel2": "Intermittent",
+            "hostel3": "Online",
+            "lectureHall": "Online",
+            "speed": "150 Mbps"
+        },
+        "powerStatus": {
+            "grid": "Online",
+            "backup": "Standby",
+            "nextScheduledCut": "None"
+        }
+    }
+}

@@ -1,0 +1,444 @@
+import { NextRequest, NextResponse } from 'next/server';
+
+// Type definitions
+interface MealOption {
+    name: string;
+    items: string[];
+    calories: number;
+    protein: string;
+    carbs: string;
+    healthy: boolean;
+    prepTime?: string;
+}
+
+interface MealCategory {
+    time: string;
+    options: MealOption[];
+}
+
+interface Subject {
+    marks: number;
+    total: number;
+    grade: string;
+    credits: number;
+    teacher: string;
+    topics?: string[];
+    activities?: string[];
+    performance: string;
+    lastTest: string;
+    improvementAreas: string[];
+    strength: string[];
+}
+
+interface AttendanceMonth {
+    present: number;
+    absent: number;
+    percentage: number;
+}
+
+interface AbsenceRecord {
+    date: string;
+    reason: string;
+    type: string;
+}
+
+// Personal Data
+const personalData = {
+    meals: {
+        breakfast: {
+            time: "7:00 AM - 8:00 AM",
+            options: [
+                { name: "Oatmeal", items: ["Rolled oats", "Milk", "Honey", "Banana slices", "Walnuts"], calories: 350, protein: "12g", carbs: "60g", healthy: true, prepTime: "10 mins" },
+                { name: "Scrambled Eggs", items: ["2 Eggs", "Toast", "Orange juice", "Spinach"], calories: 400, protein: "24g", carbs: "30g", healthy: true, prepTime: "15 mins" },
+                { name: "Paratha with Curd", items: ["2 Parathas", "Curd", "Pickle", "Tea"], calories: 500, protein: "14g", carbs: "65g", healthy: false, prepTime: "20 mins" },
+                { name: "Fruit Smoothie Bowl", items: ["Mixed berries", "Greek yogurt", "Granola", "Chia seeds", "Honey"], calories: 320, protein: "18g", carbs: "45g", healthy: true, prepTime: "5 mins" },
+                { name: "Pancakes", items: ["2 Pancakes", "Maple syrup", "Butter", "Fresh fruits"], calories: 450, protein: "10g", carbs: "70g", healthy: false, prepTime: "20 mins" }
+            ] as MealOption[]
+        },
+        lunch: {
+            time: "12:30 PM - 1:30 PM",
+            options: [
+                { name: "Rice and Dal", items: ["1 cup Rice", "Lentils (Dal)", "Salad", "Pickle", "Buttermilk"], calories: 450, protein: "18g", carbs: "75g", healthy: true },
+                { name: "Roti Sabzi", items: ["3 Rotis", "Mixed vegetables", "Curd", "Dal"], calories: 480, protein: "15g", carbs: "68g", healthy: true },
+                { name: "Chicken Rice", items: ["Grilled chicken", "Rice", "Gravy", "Salad"], calories: 520, protein: "35g", carbs: "55g", healthy: true },
+                { name: "Pasta", items: ["Pasta", "Tomato sauce", "Vegetables", "Cheese"], calories: 490, protein: "14g", carbs: "72g", healthy: false },
+                { name: "Biryani", items: ["Vegetable biryani", "Raita", "Boondi"], calories: 600, protein: "12g", carbs: "85g", healthy: false }
+            ] as MealOption[]
+        },
+        snacks: {
+            time: "4:00 PM - 5:00 PM",
+            options: [
+                { name: "Green Tea & Nuts", items: ["Green tea", "Almonds (10)", "Walnuts (5)", "Roasted chickpeas"], calories: 200, protein: "6g", carbs: "15g", healthy: true },
+                { name: "Fruit Bowl", items: ["Apple", "Banana", "Orange", "Papaya slices"], calories: 150, protein: "2g", carbs: "38g", healthy: true },
+                { name: "Sandwich", items: ["2 Bread slices", "Peanut butter", "Banana", "Honey"], calories: 350, protein: "12g", carbs: "45g", healthy: false },
+                { name: "Cheela", items: ["Besan cheela", "Tomato ketchup", "Green chutney"], calories: 280, protein: "10g", carbs: "35g", healthy: true },
+                { name: "Samosa", items: ["2 Samosas", "Tamarind chutney"], calories: 400, protein: "8g", carbs: "50g", healthy: false }
+            ] as MealOption[]
+        },
+        dinner: {
+            time: "7:30 PM - 8:30 PM",
+            options: [
+                { name: "Light Dinner", items: ["Soup (Tomato/Clear)", "2 Rotis", "Grilled paneer", "Salad"], calories: 380, protein: "22g", carbs: "40g", healthy: true },
+                { name: "Khichdi", items: ["Rice and moong dal khichdi", "Curd", "Pickle", "Ghee"], calories: 420, protein: "16g", carbs: "65g", healthy: true },
+                { name: "Grilled Fish", items: ["Grilled fish", "Quinoa", "Steamed vegetables", "Lemon"], calories: 450, protein: "32g", carbs: "35g", healthy: true },
+                { name: "Noodles", items: ["Vegetable noodles", "Soy sauce", "Spring onions"], calories: 380, protein: "10g", carbs: "62g", healthy: false },
+                { name: "Roti Curd Rice", items: ["2 Rotis", "Curd rice", "Pickle", "Papad"], calories: 480, protein: "14g", carbs: "68g", healthy: false }
+            ] as MealOption[]
+        },
+        dailySchedule: {
+            weekday: { breakfast: "Oatmeal with banana and walnuts", lunch: "Rice and Dal with salad", snacks: "Green tea with nuts", dinner: "Light dinner with soup" },
+            weekend: { breakfast: "Scrambled eggs with toast", lunch: "Special family meal", snacks: "Fruit bowl", dinner: "Grilled fish with quinoa" }
+        },
+        nutritionTips: ["Drink 8 glasses of water daily", "Include protein in every meal", "Eat colorful vegetables", "Limit sugar and processed foods", "Don't skip breakfast", "Have an early dinner (before 8:30 PM)"]
+    },
+    subjects: {
+        Mathematics: { marks: 92, total: 100, grade: "A+", credits: 4, teacher: "Mr. Sharma", topics: ["Calculus", "Algebra", "Geometry", "Statistics"], performance: "excellent", lastTest: "Calculus Final - 95/100", improvementAreas: ["Word problems"], strength: ["Calculations", "Logic"] } as Subject,
+        Physics: { marks: 88, total: 100, grade: "A", credits: 4, teacher: "Mrs. Patel", topics: ["Mechanics", "Thermodynamics", "Optics", "Electronics"], performance: "good", lastTest: "Thermodynamics Quiz - 90/100", improvementAreas: ["Numerical problems"], strength: ["Theoretical concepts"] } as Subject,
+        Chemistry: { marks: 85, total: 100, grade: "A", credits: 4, teacher: "Dr. Kumar", topics: ["Organic", "Inorganic", "Physical", "Analytical"], performance: "good", lastTest: "Organic Chemistry - 88/100", improvementAreas: ["Organic reactions"], strength: ["Periodic trends"] } as Subject,
+        "Computer Science": { marks: 96, total: 100, grade: "A+", credits: 3, teacher: "Mr. Singh", topics: ["Programming", "Data Structures", "Algorithms", "Web Development"], performance: "excellent", lastTest: "Data Structures - 98/100", improvementAreas: ["Database management"], strength: ["Coding", "Problem solving"] } as Subject,
+        "English Literature": { marks: 90, total: 100, grade: "A+", credits: 3, teacher: "Ms. Johnson", topics: ["Shakespeare", "Poetry", "Novels", "Essays"], performance: "excellent", lastTest: "Shakespeare Analysis - 92/100", improvementAreas: ["Essay writing"], strength: ["Poetry analysis", "Creative writing"] } as Subject,
+        "Physical Education": { marks: 94, total: 100, grade: "A+", credits: 2, teacher: "Coach Davis", activities: ["Cricket", "Badminton", "Athletics", "Yoga"], performance: "excellent", lastTest: "Sports Rules - 96/100", improvementAreas: ["Team sports"], strength: ["Individual sports", "Yoga"] } as Subject,
+        "Art & Craft": { marks: 88, total: 100, grade: "A", credits: 2, teacher: "Mrs. Gupta", activities: ["Drawing", "Painting", "Origami", "Craft work"], performance: "good", lastTest: "Water painting - 90/100", improvementAreas: ["Oil painting"], strength: ["Sketching", "Origami"] } as Subject
+    },
+    attendance: {
+        overall: { totalDays: 180, presentDays: 169, absentDays: 11, percentage: 93.9, onTimeArrivals: 165 },
+        byMonth: {
+            "January": { present: 22, absent: 1, percentage: 95.7 } as AttendanceMonth,
+            "February": { present: 20, absent: 2, percentage: 90.9 } as AttendanceMonth,
+            "March": { present: 23, absent: 0, percentage: 100 } as AttendanceMonth,
+            "April": { present: 18, absent: 3, percentage: 85.7 } as AttendanceMonth,
+            "May": { present: 21, absent: 1, percentage: 95.5 } as AttendanceMonth,
+            "June": { present: 15, absent: 2, percentage: 88.2 } as AttendanceMonth,
+            "July": { present: 20, absent: 1, percentage: 95.2 } as AttendanceMonth,
+            "August": { present: 10, absent: 1, percentage: 90.9 } as AttendanceMonth
+        },
+        bySubject: {
+            "Mathematics": { present: 165, total: 170, percentage: 97.1 },
+            "Physics": { present: 162, total: 170, percentage: 95.3 },
+            "Chemistry": { present: 160, total: 170, percentage: 94.1 },
+            "Computer Science": { present: 168, total: 170, percentage: 98.8 },
+            "English": { present: 165, total: 170, percentage: 97.1 },
+            "Physical Education": { present: 155, total: 170, percentage: 91.2 }
+        },
+        reasonsForAbsence: [
+            { date: "2024-02-15", reason: "Medical - Fever", type: "Medical" },
+            { date: "2024-02-28", reason: "Family function", type: "Personal" },
+            { date: "2024-04-10", reason: "Medical - Dental checkup", type: "Medical" },
+            { date: "2024-06-20", reason: "Travel", type: "Personal" },
+            { date: "2024-08-05", reason: "Medical - Flu", type: "Medical" }
+        ] as AbsenceRecord[],
+        trends: { morningClasses: 95.2, afternoonClasses: 92.8, labSessions: 98.5, theoryClasses: 94.1, peakAbsenceMonths: ["February", "April", "June"], bestAttendanceMonth: "March" }
+    }
+};
+
+export async function POST(request: NextRequest) {
+    try {
+        const body = await request.json();
+        const { message, conversationHistory = [] } = body;
+        
+        if (!message || typeof message !== 'string') {
+            return NextResponse.json({ error: 'Message is required' }, { status: 400 });
+        }
+        
+        const response = generatePersonalizedResponse(message.toLowerCase(), conversationHistory);
+        
+        return NextResponse.json({
+            success: true,
+            response,
+            timestamp: new Date().toISOString()
+        });
+        
+    } catch (error) {
+        console.error('AI Chat error:', error);
+        return NextResponse.json({ error: 'Failed to process message' }, { status: 500 });
+    }
+}
+
+function generatePersonalizedResponse(query: string, history: any[]): string {
+    // 🍽️ MEALS & NUTRITION
+    if (query.includes('breakfast') || query.includes('morning meal')) {
+        return `🍽️ **Breakfast Options** (${personalData.meals.breakfast.time}):
+
+${personalData.meals.breakfast.options.map((meal: MealOption, i: number) => {
+    const emoji = meal.healthy ? '✅' : '⚠️';
+    return `${emoji} **${i + 1}. ${meal.name}**
+   📝 Items: ${meal.items.join(', ')}
+   🔥 Calories: ${meal.calories} | 💪 Protein: ${meal.protein} | 🍞 Carbs: ${meal.carbs}
+   ⏱️ Prep Time: ${meal.prepTime || '15 mins'}`;
+}).join('\n\n')}
+
+💡 **Recommendation**: ${personalData.meals.breakfast.options[0].name} (healthy and quick!)`;
+    }
+    
+    if (query.includes('lunch') || query.includes('midday meal')) {
+        return `🍛 **Lunch Options** (${personalData.meals.lunch.time}):
+
+${personalData.meals.lunch.options.map((meal: MealOption, i: number) => {
+    const emoji = meal.healthy ? '✅' : '⚠️';
+    return `${emoji} **${i + 1}. ${meal.name}**
+   📝 Items: ${meal.items.join(', ')}
+   🔥 Calories: ${meal.calories} | 💪 Protein: ${meal.protein} | 🍞 Carbs: ${meal.carbs}`;
+}).join('\n\n')}
+
+💡 **Recommendation**: ${personalData.meals.lunch.options[0].name} (balanced and nutritious!)`;
+    }
+    
+    if (query.includes('dinner') || query.includes('evening meal')) {
+        return `🌙 **Dinner Options** (${personalData.meals.dinner.time}):
+
+${personalData.meals.dinner.options.map((meal: MealOption, i: number) => {
+    const emoji = meal.healthy ? '✅' : '⚠️';
+    return `${emoji} **${i + 1}. ${meal.name}**
+   📝 Items: ${meal.items.join(', ')}
+   🔥 Calories: ${meal.calories} | 💪 Protein: ${meal.protein} | 🍞 Carbs: ${meal.carbs}`;
+}).join('\n\n')}
+
+💡 **Recommendation**: ${personalData.meals.dinner.options[0].name} (light and easy to digest!)`;
+    }
+    
+    if (query.includes('snacks')) {
+        return `🌿 **Snack Options** (${personalData.meals.snacks.time}):
+
+${personalData.meals.snacks.options.map((meal: MealOption, i: number) => {
+    const emoji = meal.healthy ? '✅' : '⚠️';
+    return `${emoji} **${i + 1}. ${meal.name}**
+   📝 Items: ${meal.items.join(', ')}
+   🔥 Calories: ${meal.calories} | 💪 Protein: ${meal.protein} | 🍞 Carbs: ${meal.carbs}`;
+}).join('\n\n')}
+
+💡 **Healthy Choice**: ${personalData.meals.snacks.options[0].name} (energy-boosting!)`;
+    }
+    
+    if (query.includes('meal plan') || query.includes('daily plan')) {
+        const schedule = personalData.meals.dailySchedule;
+        return `📋 **Your Daily Meal Plan:**
+
+🌅 **Weekday Routine:**
+• **Breakfast**: ${schedule.weekday.breakfast}
+• **Lunch**: ${schedule.weekday.lunch}
+• **Snacks**: ${schedule.weekday.snacks}
+• **Dinner**: ${schedule.weekday.dinner}
+
+🌞 **Weekend Routine:**
+• **Breakfast**: ${schedule.weekend.breakfast}
+• **Lunch**: ${schedule.weekend.lunch}
+• **Snacks**: ${schedule.weekend.snacks}
+• **Dinner**: ${schedule.weekend.dinner}
+
+⏰ **Meal Times:**
+• Breakfast: 7:00 AM - 8:00 AM
+• Lunch: 12:30 PM - 1:30 PM
+• Snacks: 4:00 PM - 5:00 PM
+• Dinner: 7:30 PM - 8:30 PM
+
+💡 **Nutrition Tips:**
+${personalData.meals.nutritionTips.map(tip => `• ${tip}`).join('\n')}`;
+    }
+    
+    // 📚 ACADEMICS & MARKS
+    if (query.includes('academic summary') || query.includes('all marks') || query.includes('complete summary')) {
+        const subjects = personalData.subjects;
+        const avgMarks = Object.values(subjects).reduce((acc: number, subj: any) => acc + subj.marks, 0) / Object.keys(subjects).length;
+        
+        return `📊 **Complete Personal Summary:**
+
+🎓 **Academic:**
+• **Average Marks**: ${avgMarks.toFixed(1)}%
+• **GPA**: 3.9
+• **Rank**: Top 5%
+
+🏆 **Strongest Subjects:**
+• Computer Science (96)
+• Mathematics (92)
+
+📉 **Areas Needing Attention:**
+• Chemistry - Organic reactions
+
+📅 **Attendance:**
+• Overall: ${personalData.attendance.overall.percentage}%
+
+🎯 **Goals:**
+• Maintain 90+ in all subjects
+• Improve Chemistry to 90+
+
+✨ **Recent Improvements:**
+• Computer Science improved from 92 to 96`;
+    }
+    
+    if (query.includes('all subjects') || query.includes('list')) {
+        return `📚 **All Subjects with Marks:**
+
+${Object.entries(personalData.subjects).map(([name, data]: [string, any]) => {
+    return `📖 **${name}**: ${data.marks}/${data.total} (${data.grade})\n   Teacher: ${data.teacher}\n   Topics: ${data.topics?.join(', ') || data.activities?.join(', ')}`;
+}).join('\n\n')}
+
+📊 **Overall Average**: ${(Object.values(personalData.subjects).reduce((acc: number, subj: any) => acc + subj.marks, 0) / Object.keys(personalData.subjects).length).toFixed(1)}%`;
+    }
+    
+    if (query.includes('best subjects') || query.includes('top subjects')) {
+        const sorted = Object.entries(personalData.subjects).sort(([, a], [, b]) => (b as any).marks - (a as any).marks).slice(0, 4);
+        
+        return `🌟 **Your Top Performing Subjects:**
+
+${sorted.map(([name, data]: [string, any], i: number) => {
+    const medal = i === 0 ? '🏆' : i === 1 ? '🥈' : i === 2 ? '🥉' : '⭐';
+    return `${medal} **${name}**: ${data.marks}/${data.total} (${data.grade})\n   Teacher: ${data.teacher}\n   Strengths: ${data.strength.join(', ')}`;
+}).join('\n\n')}
+
+💪 **Your Key Strengths:**
+${sorted.flatMap(([, data]) => (data as any).strength).slice(0, 5).join('\n')}`;
+    }
+    
+    if (query.includes('mathematics') || query.includes('math')) {
+        const data = personalData.subjects.Mathematics;
+        return `📖 **Mathematics**
+
+📊 **Performance:**
+• **Marks**: ${data.marks}/${data.total} (${data.grade})
+• **Teacher**: ${data.teacher}
+• **Status**: ${data.performance.charAt(0).toUpperCase() + data.performance.slice(1)}
+
+📚 **Topics Covered:**
+${data.topics.map(t => `• ${t}`).join('\n')}
+
+💪 **Strengths:**
+${data.strength.map(s => `• ${s}`).join('\n')}
+
+🎯 **Areas for Improvement:**
+${data.improvementAreas.map(area => `• ${area}`).join('\n')}`;
+    }
+    
+    if (query.includes('computer science') || query.includes('coding')) {
+        const data = personalData.subjects["Computer Science"];
+        return `💻 **Computer Science**
+
+📊 **Performance:**
+• **Marks**: ${data.marks}/${data.total} (${data.grade})
+• **Teacher**: ${data.teacher}
+• **Status**: ${data.performance.charAt(0).toUpperCase() + data.performance.slice(1)}
+
+📚 **Topics Covered:**
+${data.topics.map(t => `• ${t}`).join('\n')}
+
+💪 **Strengths:**
+${data.strength.map(s => `• ${s}`).join('\n')}
+
+🎯 **Areas for Improvement:**
+${data.improvementAreas.map(area => `• ${area}`).join('\n')}`;
+    }
+    
+    // 📅 ATTENDANCE
+    if (query.includes('attendance') && (query.includes('record') || query.includes('overall'))) {
+        return `📅 **Your Attendance Record:**
+
+📊 **Overall Statistics:**
+• **Total Days**: ${personalData.attendance.overall.totalDays}
+• **Present**: ${personalData.attendance.overall.presentDays}
+• **Absent**: ${personalData.attendance.overall.absentDays}
+• **Attendance Rate**: ${personalData.attendance.overall.percentage}%
+• **On-Time Arrivals**: ${personalData.attendance.overall.onTimeArrivals}
+
+📈 **Trends:**
+• Morning Classes: ${personalData.attendance.trends.morningClasses}%
+• Afternoon Classes: ${personalData.attendance.trends.afternoonClasses}%
+• Lab Sessions: ${personalData.attendance.trends.labSessions}%
+
+🏆 **Best Month**: ${personalData.attendance.trends.bestAttendanceMonth} (100%)`;
+    }
+    
+    if (query.includes('absent') || query.includes('absence')) {
+        return `❌ **Your Absence Record:**
+
+${personalData.attendance.reasonsForAbsence.map((absence: AbsenceRecord, i: number) => {
+    const emoji = absence.type === 'Medical' ? '🏥' : '🏠';
+    return `${emoji} **${i + 1}. ${absence.date}**: ${absence.reason} (${absence.type})`;
+}).join('\n')}
+
+📊 **Summary:**
+• **Medical**: ${personalData.attendance.reasonsForAbsence.filter(a => a.type === 'Medical').length} days
+• **Personal**: ${personalData.attendance.reasonsForAbsence.filter(a => a.type === 'Personal').length} days
+• **Total**: ${personalData.attendance.reasonsForAbsence.length} days`;
+    }
+    
+    // 📋 DAILY SCHEDULE
+    if (query.includes('daily schedule') || query.includes('day routine')) {
+        const schedule = personalData.meals.dailySchedule;
+        return `📋 **Your Daily Schedule:**
+
+🌅 **Weekday Routine:**
+• 6:00 AM - Wake up
+• 6:30 AM - Exercise/Yoga (30 mins)
+• 7:00 AM - Breakfast: ${schedule.weekday.breakfast}
+• 8:30 AM - School (8:30 AM - 3:30 PM)
+• 4:00 PM - ${schedule.weekday.snacks}
+• 4:30 PM - 6:00 PM: Homework
+• 6:00 PM - Sports
+• 7:30 PM - ${schedule.weekday.dinner}
+• 8:00 PM - Self-study
+• 10:00 PM - Sleep
+
+🌞 **Weekend Routine:**
+• 7:00 AM - Wake up
+• 8:00 AM - ${schedule.weekend.breakfast}
+• 10:00 AM - Sports
+• 1:00 PM - ${schedule.weekend.lunch}
+• 3:00 PM - ${schedule.weekend.snacks}
+• 4:00 PM - Hobbies
+• 7:00 PM - ${schedule.weekend.dinner}
+• 10:30 PM - Sleep`;
+    }
+    
+    // 💡 IMPROVEMENT
+    if (query.includes('improve') || query.includes('tips')) {
+        return `💪 **Academic Improvement Plan:**
+
+🎯 **Primary Focus**: Chemistry (85% → 90+)
+
+📋 **Week-by-Week Plan:**
+• **Week 1**: Review basics of organic reactions
+• **Week 2**: Practice problems and exercises
+• **Week 3**: Take mock tests
+• **Week 4**: Analyze and improve
+
+💡 **Daily Routine:**
+• 30 mins - Chemistry review
+• 30 mins - Math word problems
+• 30 mins - Physics numericals
+• 30 mins - English/Computer Science
+
+📚 **Resources:**
+• Ask teachers for extra worksheets
+• Use online learning platforms
+• Form study groups
+
+🏆 **Target**: Bring Chemistry to 90% or above!
+
+🌟 **You've got this!**`;
+    }
+    
+    // Default response
+    return `🤖 **Nexus AI Response**
+
+I can help you with:
+
+🍽️ **Meals & Nutrition:**
+• "What should I eat for breakfast?"
+• "Create a daily meal plan"
+
+📚 **Academics:**
+• "What are my marks?"
+• "Show me all subjects"
+• "Best performing subjects"
+
+📅 **Attendance:**
+• "What is my attendance record?"
+• "When was I absent?"
+
+📋 **Daily Schedule:**
+• "What is my daily routine?"
+
+💡 **Improvement:**
+• "How can I improve my grades?"
+
+💬 **Just ask me anything!**`;
+}

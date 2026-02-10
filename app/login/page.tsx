@@ -6,6 +6,7 @@ import { Eye, EyeOff, ArrowRight } from "lucide-react";
 import Link from "next/link";
 // import Image from "next/image"; // Unused now
 import InteractiveEyes from "@/components/InteractiveEyes";
+import { login } from "@/app/actions/auth";
 
 export default function LoginPage() {
     const [focusedField, setFocusedField] = useState<"email" | "password" | null>(null);
@@ -73,7 +74,7 @@ export default function LoginPage() {
                         <p className="text-text-secondary text-sm">Enter your credentials to access Nexus.</p>
                     </div>
 
-                    <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+                    <form className="space-y-6" action={login}>
                         <div className="space-y-2">
                             <label className="text-xs font-medium text-text-secondary ml-1 uppercase tracking-wider">Student Email</label>
                             <motion.div
@@ -82,6 +83,7 @@ export default function LoginPage() {
                             >
                                 <input
                                     type="email"
+                                    name="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     onFocus={() => setFocusedField("email")}
@@ -101,6 +103,7 @@ export default function LoginPage() {
                             >
                                 <input
                                     type={showPassword ? "text" : "password"}
+                                    name="password"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     onFocus={() => setFocusedField("password")}
@@ -119,15 +122,16 @@ export default function LoginPage() {
                             </motion.div>
                         </div>
 
-                        <Link href="/" className="block">
+                        <div className="block">
                             <motion.button
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
+                                type="submit"
                                 className="w-full py-4 bg-primary hover:bg-primary-light text-white font-bold rounded-xl shadow-lg shadow-primary/25 flex items-center justify-center gap-2 group transition-all mt-4"
                             >
                                 Sign In <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                             </motion.button>
-                        </Link>
+                        </div>
                     </form>
 
                     <div className="mt-8 text-center">

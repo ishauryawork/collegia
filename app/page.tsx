@@ -1,17 +1,19 @@
 "use client";
 
 import {
-    Settings, Menu, Book, CreditCard,
+    Settings, Menu, Book, CreditCard, Award,
     MessageCircle, TrendingUp, Calendar, UserMinus,
     Volume2, IndianRupee, Building, Box, ChevronRight, Filter, Sparkles,
-    Zap, Search
+    Zap, Search, LogOut
 } from "lucide-react";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useEffect, useState, MouseEvent } from "react";
 import { getStudentAttendance } from "./actions/attendance";
+import { logout } from "./actions/auth";
 import PerformanceRadar from "../components/PerformanceRadar";
 import AcademicSummaryCard from "../components/AcademicSummaryCard";
+import AcademicOverview from "../components/AcademicOverview";
 
 // Helper for Magnetic Effect on Cards (Kept same for UX)
 function MagneticCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -77,16 +79,7 @@ export default function Home() {
     };
 
     // Updated Icons for Cyber Look
-    const QuickAccessIcons = [
-        { label: "Messages", icon: MessageCircle, gradient: "from-blue-500 to-cyan-500" },
-        { label: "Prediction", icon: TrendingUp, gradient: "from-emerald-500 to-green-500" },
-        { label: "Date Sheet", icon: Calendar, gradient: "from-red-500 to-pink-500" },
-        { label: "Leaves", icon: UserMinus, gradient: "from-purple-500 to-violet-500" },
-        { label: "Notices", icon: Volume2, gradient: "from-orange-500 to-yellow-500" },
-        { label: "Fees", icon: IndianRupee, gradient: "from-cyan-500 to-blue-500" },
-        { label: "Hostel", icon: Building, gradient: "from-indigo-500 to-purple-500" },
-        { label: "ID Card", icon: CreditCard, gradient: "from-pink-500 to-rose-500" },
-    ];
+
 
     return (
         <main className="min-h-screen w-full relative overflow-hidden bg-[#050608] text-gray-200 font-sans p-6 pb-28 md:p-12 md:pb-32 selection:bg-cyan-500/30">
@@ -139,25 +132,19 @@ export default function Home() {
                         >
                             <Menu className="w-5 h-5 text-gray-400 group-hover:text-white" />
                         </motion.button>
+                        <form action={logout}>
+                            <motion.button
+                                whileHover={{ scale: 1.1 }}
+                                className="p-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/10 transition-colors"
+                                type="submit"
+                            >
+                                <LogOut className="w-5 h-5 text-red-500" />
+                            </motion.button>
+                        </form>
                     </div>
                 </header>
 
-                {/* Search Bar (New Visual Polish) */}
-                <motion.div variants={itemVariants} className="relative group">
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-2xl blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    <div className="relative flex items-center px-4 py-3.5 bg-[#0F1115]/80 backdrop-blur-xl border border-white/10 rounded-2xl focus-within:border-blue-500/50 transition-colors">
-                        <Search className="w-5 h-5 text-gray-500 mr-3" />
-                        <input
-                            type="text"
-                            placeholder="Find anything..."
-                            className="bg-transparent border-none outline-none text-sm text-white w-full placeholder:text-gray-600"
-                        />
-                        <div className="flex gap-1">
-                            <span className="px-1.5 py-0.5 rounded-md bg-white/5 border border-white/5 text-[10px] text-gray-500 font-mono">⌘</span>
-                            <span className="px-1.5 py-0.5 rounded-md bg-white/5 border border-white/5 text-[10px] text-gray-500 font-mono">K</span>
-                        </div>
-                    </div>
-                </motion.div>
+
 
                 {/* Student Info Card (Holographic Redesign) */}
                 <MagneticCard className="glass-card holographic p-0 group">
@@ -194,32 +181,44 @@ export default function Home() {
                                     <p className="text-[10px] text-gray-500">Mentor • E19563</p>
                                 </div>
                             </div>
-                            <button className="text-[10px] font-medium text-white bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-lg transition-colors border border-white/5">
-                                View Profile
-                            </button>
+                            <Link href="/profile">
+                                <button className="text-[10px] font-medium text-white bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-lg transition-colors border border-white/5">
+                                    View Profile
+                                </button>
+                            </Link>
                         </div>
                     </div>
                 </MagneticCard>
 
                 {/* Quick Access Icons (Glass Tiles) */}
                 <motion.div variants={itemVariants} className="grid grid-cols-4 gap-4">
-                    {QuickAccessIcons.map((item, idx) => (
-                        <motion.div
-                            key={idx}
-                            whileHover={{ y: -3, scale: 1.02 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="flex flex-col items-center gap-2 cursor-pointer group"
-                        >
-                            <div className="relative w-full aspect-square rounded-2xl bg-[#13151A] border border-white/5 flex flex-col items-center justify-center gap-2 overflow-hidden group-hover:border-white/10 transition-colors">
-                                <div className={`absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity bg-gradient-to-tr ${item.gradient}`} />
-                                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.gradient} flex items-center justify-center shadow-lg`}>
-                                    <item.icon className="w-5 h-5 text-white" />
+                    {[
+                        { label: "Messages", icon: MessageCircle, gradient: "from-blue-500 to-cyan-500", href: "/messages" },
+                        { label: "Marks", icon: Award, gradient: "from-emerald-500 to-green-500", href: "/marks" },
+                        { label: "Date Sheet", icon: Calendar, gradient: "from-red-500 to-pink-500", href: "/datesheet" },
+                        { label: "Leaves", icon: UserMinus, gradient: "from-purple-500 to-violet-500", href: "/leaves" },
+                        { label: "Notices", icon: Volume2, gradient: "from-orange-500 to-yellow-500", href: "/notices" },
+                        { label: "Fees", icon: IndianRupee, gradient: "from-cyan-500 to-blue-500", href: "/fees" },
+                        { label: "Hostel", icon: Building, gradient: "from-indigo-500 to-purple-500", href: "/hostel" },
+                        { label: "ID Card", icon: CreditCard, gradient: "from-pink-500 to-rose-500", href: "/idcard" },
+                    ].map((item, idx) => (
+                        <Link href={item.href} key={idx}>
+                            <motion.div
+                                whileHover={{ y: -3, scale: 1.02 }}
+                                whileTap={{ scale: 0.95 }}
+                                className="flex flex-col items-center gap-2 cursor-pointer group"
+                            >
+                                <div className="relative w-full aspect-square rounded-2xl bg-[#13151A] border border-white/5 flex flex-col items-center justify-center gap-2 overflow-hidden group-hover:border-white/10 transition-colors">
+                                    <div className={`absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity bg-gradient-to-tr ${item.gradient}`} />
+                                    <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.gradient} flex items-center justify-center shadow-lg`}>
+                                        <item.icon className="w-5 h-5 text-white" />
+                                    </div>
                                 </div>
-                            </div>
-                            <span className="text-[10px] text-gray-400 font-medium text-center leading-tight group-hover:text-white transition-colors">
-                                {item.label}
-                            </span>
-                        </motion.div>
+                                <span className="text-[10px] text-gray-400 font-medium text-center leading-tight group-hover:text-white transition-colors">
+                                    {item.label}
+                                </span>
+                            </motion.div>
+                        </Link>
                     ))}
                 </motion.div>
 
@@ -230,61 +229,51 @@ export default function Home() {
                     </motion.div>
                 )}
 
-                {/* Academic Performance Radar Chart */}
+                {/* Unified Academic Overview (Chart + List) */}
                 {attendanceData && (
-                    <motion.div
-                        variants={itemVariants}
-                        className="glass-card p-6 holographic"
-                    >
-                        <div className="flex items-center justify-between mb-4">
-                            <h3 className="text-base font-bold text-white flex items-center gap-2">
-                                <TrendingUp className="w-4 h-4 text-cyan-400" />
-                                Performance Analysis
-                            </h3>
-                            <span className="px-2 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-[10px] text-cyan-400 font-bold uppercase">
-                                Live Stats
-                            </span>
-                        </div>
-                        <PerformanceRadar data={attendanceData.subjects} />
+                    <motion.div variants={itemVariants}>
+                        <AcademicOverview subjects={attendanceData.subjects} />
                     </motion.div>
                 )}
 
                 {/* Live Mess Card (Cyber Polish) */}
-                <motion.div
-                    variants={itemVariants}
-                    whileHover={{ scale: 1.01 }}
-                    className="glass-card p-5 holographic cursor-pointer group border-l-4 border-l-purple-500"
-                >
-                    <div className="flex justify-between items-start mb-4">
-                        <div className="flex items-center gap-3">
-                            <div className="p-2 rounded-lg bg-gradient-to-br from-purple-500/20 to-indigo-500/20 border border-purple-500/30">
-                                <Box className="w-5 h-5 text-purple-400" />
+                <Link href="/hostel">
+                    <motion.div
+                        variants={itemVariants}
+                        whileHover={{ scale: 1.01 }}
+                        className="glass-card p-5 holographic cursor-pointer group border-l-4 border-l-purple-500"
+                    >
+                        <div className="flex justify-between items-start mb-4">
+                            <div className="flex items-center gap-3">
+                                <div className="p-2 rounded-lg bg-gradient-to-br from-purple-500/20 to-indigo-500/20 border border-purple-500/30">
+                                    <Box className="w-5 h-5 text-purple-400" />
+                                </div>
+                                <div>
+                                    <h3 className="text-base font-bold text-white flex items-center gap-2">
+                                        Evening Snacks
+                                        <span className="flex h-2 w-2 relative">
+                                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                            <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                                        </span>
+                                    </h3>
+                                    <p className="text-[10px] text-gray-400 font-mono">CLOSING IN 25 MIN</p>
+                                </div>
                             </div>
-                            <div>
-                                <h3 className="text-base font-bold text-white flex items-center gap-2">
-                                    Evening Snacks
-                                    <span className="flex h-2 w-2 relative">
-                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-                                    </span>
-                                </h3>
-                                <p className="text-[10px] text-gray-400 font-mono">CLOSING IN 25 MIN</p>
-                            </div>
+                            <ChevronRight className="w-5 h-5 text-gray-600 group-hover:text-white transition-colors" />
                         </div>
-                        <ChevronRight className="w-5 h-5 text-gray-600 group-hover:text-white transition-colors" />
-                    </div>
 
-                    <div className="space-y-3">
-                        <div className="flex items-center justify-between text-xs text-gray-300 bg-white/5 p-2 rounded-lg border border-white/5">
-                            <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-blue-400" /> Aloo Bonda</span>
-                            <span className="font-mono opacity-50">BOYS</span>
+                        <div className="space-y-3">
+                            <div className="flex items-center justify-between text-xs text-gray-300 bg-white/5 p-2 rounded-lg border border-white/5">
+                                <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-blue-400" /> Aloo Bonda</span>
+                                <span className="font-mono opacity-50">BOYS</span>
+                            </div>
+                            <div className="flex items-center justify-between text-xs text-gray-300 bg-white/5 p-2 rounded-lg border border-white/5">
+                                <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-pink-400" /> Tea Cake</span>
+                                <span className="font-mono opacity-50">GIRLS</span>
+                            </div>
                         </div>
-                        <div className="flex items-center justify-between text-xs text-gray-300 bg-white/5 p-2 rounded-lg border border-white/5">
-                            <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-pink-400" /> Tea Cake</span>
-                            <span className="font-mono opacity-50">GIRLS</span>
-                        </div>
-                    </div>
-                </motion.div>
+                    </motion.div>
+                </Link>
 
                 {/* Timetable Widget (Up Next) */}
                 <motion.div
@@ -322,54 +311,7 @@ export default function Home() {
                     </div>
                 </motion.div>
 
-                {/* Subject List (Minimal Cyber) */}
-                <motion.div variants={itemVariants} className="space-y-4">
-                    <div className="flex justify-between items-center px-1">
-                        <h2 className="text-sm font-bold text-white uppercase tracking-wider opacity-80">Academic Status</h2>
-                        <Link href="/attendance">
-                            <button className="text-xs text-blue-400 hover:text-blue-300 transition-colors">View All</button>
-                        </Link>
-                    </div>
 
-                    {attendanceData ? (
-                        attendanceData.subjects.map((sub: any) => (
-                            <Link href="/attendance" key={sub.code}>
-                                <motion.div
-                                    whileHover={{ x: 4 }}
-                                    className="bg-[#13151A] rounded-xl p-4 border border-white/5 flex items-center justify-between group hover:border-blue-500/30 transition-colors mb-3"
-                                >
-                                    <div className="flex items-center gap-4">
-                                        <div className="w-10 h-10 rounded-full border-2 border-gray-800 flex items-center justify-center relative">
-                                            <div
-                                                className={`absolute inset-0 border-2 rounded-full border-t-transparent border-l-transparent rotate-45 ${sub.percentage < 75 ? 'border-red-500' : 'border-green-500'
-                                                    }`}
-                                            />
-                                            <span className={`text-[10px] font-bold ${sub.percentage < 75 ? 'text-red-400' : 'text-green-400'
-                                                }`}>
-                                                {Math.round(sub.percentage)}%
-                                            </span>
-                                        </div>
-                                        <div>
-                                            <h3 className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">{sub.name}</h3>
-                                            <div className="flex items-center gap-2 mt-0.5">
-                                                <span className={`text-[10px] font-medium ${sub.percentage < 75 ? 'text-red-400' : 'text-gray-500'}`}>
-                                                    {sub.percentage < 75 ? '⚠️ Low Attendance' : '✅ Good Standing'}
-                                                </span>
-                                                <span className="w-1 h-1 rounded-full bg-gray-600" />
-                                                <span className="text-[10px] text-cyan-400">Score: {sub.performance}/100</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-blue-500/10 transition-colors">
-                                        <ChevronRight className="w-4 h-4 text-gray-500 group-hover:text-blue-400" />
-                                    </div>
-                                </motion.div>
-                            </Link>
-                        ))
-                    ) : (
-                        <div className="p-4 text-center text-gray-500 text-xs">Loading academic data...</div>
-                    )}
-                </motion.div>
 
             </motion.div>
         </main>

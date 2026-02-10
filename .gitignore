@@ -9,7 +9,7 @@ out/
 build/
 dist/
 
-# Environment files
+# Environment files (never commit these)
 .env
 .env.local
 .env.development.local
@@ -47,4 +47,12 @@ prisma/migrations/
 # Misc
 *.pem
 .vercel
+
+# TypeScript
+*.tsbuildinfo
+.next-env.d.ts
+
+# Testing
+coverage/
+.nyc_output/
 
